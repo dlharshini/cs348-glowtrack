@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GlowTrack</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+  /*  Pastel Color Palette */
+  :root {
+    --lavender: #e9e7fd;
+    --lavender-dark: #c7c3ff;
+    --mint: #e9faf1;
+    --pink: #fde7f2;
+    --peach: #fff4e6;
+    --text-dark: #3a3a3a;
+    --text-muted: #6d6d6d;
+    --primary: #b9a5f8;       /* soft lavender-purple */
+    --primary-dark: #9d8be8;
+    --danger: #f5a3b8;        /* pastel pink/red */
+    --danger-dark: #e67d98;
+    --border: #dedede;
+    --shadow: rgba(180, 180, 225, 0.25);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    background: #faf9ff; /* soft lavender background */
+    color: var(--text-dark);
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /*  Header  */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #c6b7ff, #f5a3c6);
+    background-clip: text;
+    -webkit-background-clip: text; 
+    color: transparent;
+  }
+
+  nav a {
+    text-decoration: none;
+    margin-left: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  nav a:hover,
+  nav a.active {
+    background: var(--lavender);
+    color: var(--text-dark);
+  }
+
+  /*  Cards  */
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 12px 30px var(--shadow);
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    background: linear-gradient(90deg, #b8a3ff, #f7b6da);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    color: var(--text-dark);
+  }
+
+  /*  Form Styling  */
+  .field-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px 20px;
+    margin-bottom: 22px;
+  }
+
+  label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  /*  Buttons  */
+  .btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+  }
+
+  .btn-outline {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text-dark);
+  }
+
+  .btn-outline:hover {
+    background: var(--lavender);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background: var(--danger-dark);
+  }
+
+  /*  Table Styling */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  th {
+    background: var(--lavender);
+    color: var(--text-dark);
+  }
+
+  tr:nth-child(even) td {
+    background: #fbfaff;
+  }
+
+  .actions {
+    white-space: nowrap;
+  }
+
+  /*  Pills for products/concerns  */
+  .pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: #3a6b52;
+    font-size: 0.75rem;
+    margin-right: 4px;
+    margin-bottom: 3px;
+    border: 1px solid #c8eed9;
+  }
+
+  /*  Flash Message  */
+  .flash {
+    background: var(--mint);
+    border: 1px solid #b5eecd;
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #1f5235;
+    font-size: 0.9rem;
+  }
+
+  /*  Muted text  */
+  .muted {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">GlowTrack</div>
+      <nav>
+        <a href="{{ url_for('home') }}"
+           class="{% if request.endpoint == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('new_log') }}"
+           class="{% if request.endpoint == 'new_log' %}active{% endif %}">New Log</a>
+        <a href="{{ url_for('report') }}"
+           class="{% if request.endpoint == 'report' %}active{% endif %}">Report</a>
+        <a href="{{ url_for('init_db') }}">Init Demo DB</a>
+      </nav>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="flash">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{% if log %}Edit Log{% else %}New Log{% endif %}</h1>
+
+  <form method="post">
+    <div class="field-group">
+      <div>
+        <label for="log_date">Date</label>
+        <input type="date" id="log_date" name="log_date"
+               value="{{ (log.log_date if log else '') or '' }}">
+      </div>
+      <div>
+        <label for="rating">Rating (1–5)</label>
+        <input type="number" id="rating" name="rating" min="1" max="5"
+               value="{{ log.rating if log else '' }}">
+      </div>
+      <div>
+        <label for="acne_count">Acne</label>
+        <input type="number" id="acne_count" name="acne_count" min="0" max="5"
+               value="{{ log.acne_count if log else '' }}">
+      </div>
+      <div>
+        <label for="oiliness">Oil</label>
+        <input type="number" id="oiliness" name="oiliness" min="0" max="5"
+               value="{{ log.oiliness if log else '' }}">
+      </div>
+      <div>
+        <label for="dryness">Dry</label>
+        <input type="number" id="dryness" name="dryness" min="0" max="5"
+               value="{{ log.dryness if log else '' }}">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div>
+        <label>Products</label>
+        <div class="muted">Select all products used this day.</div>
+        {% for p in products %}
+          <label style="font-weight: normal;">
+            <input type="checkbox" name="product_ids" value="{{ p.id }}"
+              {% if log and p in log.products %}checked{% endif %}>
+            {{ p.brand }} – {{ p.name }}
+          </label><br>
+        {% endfor %}
+      </div>
+      <div>
+        <label>Concerns</label>
+        <div class="muted">What were you targeting?</div>
+        {% for c in concerns %}
+          <label style="font-weight: normal;">
+            <input type="checkbox" name="concern_ids" value="{{ c.id }}"
+              {% if log and c in log.concerns %}checked{% endif %}>
+            {{ c.name }}
+          </label><br>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div>
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes">{{ log.notes if log else '' }}</textarea>
+    </div>
+
+    <div style="margin-top: 16px;">
+      <button type="submit" class="btn btn-primary">
+        {% if log %}Save Changes{% else %}Save Log{% endif %}
+      </button>
+      <a href="{{ url_for('report') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

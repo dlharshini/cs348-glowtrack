@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="text-align: center; padding: 40px 28px;">
+
+  <h1 style="font-size: 2rem;">GlowTrack</h1>
+
+  <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 480px; margin: 0 auto 26px;">
+    An easy way to track your skincare routine, symptoms, and product performance all in one place.
+  </p>
+
+  <div style="margin-bottom: 30px;">
+    <a href="{{ url_for('new_log') }}" class="btn btn-primary" style="padding: 10px 24px; font-size: 1rem;">
+      New Log
+    </a>
+    <a href="{{ url_for('report') }}" class="btn btn-outline" style="padding: 10px 24px; font-size: 1rem; margin-left: 10px;">
+      View Report
+    </a>
+  </div>
+
+  <a href="{{ url_for('init_db') }}" style="font-size: 0.9rem; color: var(--primary-dark);">
+    Initialize Demo Database
+  </a>
+  <p class="muted">(Run once for example data.)</p>
+</div>
+
+{% endblock %}
